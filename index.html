@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="Site officiel CANAL-FLIX. Téléchargez l'application Android.">
+<title>CANAL-FLIX — Site officiel</title>
+<style>
+:root{--red:#ed1026;--black:#050505;--white:#f7f7f7;--muted:#b8b8b8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--white);font-family:Inter,Arial,Helvetica,sans-serif}
+a{color:inherit}
+.hero{min-height:720px;height:100svh;max-height:960px;position:relative;overflow:hidden;background:#080808}
+.slideshow,.shade{position:absolute;inset:0}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.06);animation:slideshow 27s infinite}
+.slide:nth-child(1){background-image:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=2200&q=85');animation-delay:0s}
+.slide:nth-child(2){background-image:url('https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=2200&q=85');animation-delay:9s}
+.slide:nth-child(3){background-image:url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=2200&q=85');animation-delay:18s}
+@keyframes slideshow{0%{opacity:0;transform:scale(1.06)}5%{opacity:1}28%{opacity:1}36%{opacity:0;transform:scale(1)}100%{opacity:0}}
+.shade{background:linear-gradient(90deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.76) 42%,rgba(0,0,0,.2) 100%),linear-gradient(0deg,#050505 0%,transparent 32%,rgba(0,0,0,.42) 100%);z-index:1}
+.header{position:relative;z-index:3;height:88px;padding:0 clamp(22px,6vw,90px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20;background:rgba(0,0,0,.45);backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none;font-weight:950;font-size:clamp(19px,2.2vw,27px);letter-spacing:1.4px}
+.brand-symbol{width:34px;height:34px;background:#050505;border-radius:8px;position:relative;display:inline-block;box-shadow:0 0 0 1px #ed102655,0 0 25px #ed102633;flex:none}
+.brand-symbol:before,.brand-symbol:after{content:"";position:absolute;background:var(--red);border-radius:2px}
+.brand-symbol:before{width:24px;height:7px;left:5px;top:13.5px}
+.brand-symbol:after{height:24px;width:7px;left:13.5px;top:5px}
+.brand-name span{color:var(--red)}
+.nav{display:flex;align-items:center;gap:30px;color:#ddd;font-size:13px}
+.nav a{text-decoration:none;opacity:.9}.nav a:hover{color:#fff}
+.official{border:1px solid var(--red);border-radius:5px;padding:11px 15px;color:#fff;font-size:10px;font-weight:800;letter-spacing:1.4px}
+.hero-inner{position:relative;z-index:2;min-height:calc(100% - 88px);display:flex;align-items:center;padding:60px clamp(24px,9vw,145px) 110px}
+.hero-copy{max-width:690px}
+.kicker{color:#ff5366;font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:21px}
+h1{font-size:clamp(42px,7vw,82px);line-height:.99;letter-spacing:-3px;margin:0 0 22px;font-weight:950}
+h1 span{color:var(--red)}
+.lead{font-size:clamp(15px,1.6vw,18px);line-height:1.75;color:#e0e0e0;max-width:570px;margin:0 0 31px}
+.download-btn{display:inline-flex;align-items:center;justify-content:center;gap:13px;padding:18px 25px;border-radius:6px;background:var(--red);color:white;text-decoration:none;font-size:12px;font-weight:900;letter-spacing:1px;box-shadow:0 12px 38px #ed10264a;transition:transform .2s,background .2s}
+.download-btn:hover{background:#ff263b;transform:translateY(-2px)}
+.download-btn svg{width:20px;height:20px}
+.download-note{display:block;color:#c5c5c5;font-size:11px;margin:13px 0 0 2px}
+.slide-indicators{position:absolute;z-index:3;bottom:38px;left:50%;transform:translateX(-50%);display:flex;gap:9px}
+.slide-indicators span{width:8px;height:8px;border-radius:50%;background:#ffffff70;animation:indicator 27s infinite}
+.slide-indicators span:nth-child(2){animation-delay:9s}.slide-indicators span:nth-child(3){animation-delay:18s}
+@keyframes indicator{0%,34%{background:var(--red);transform:scale(1.2)}35%,100%{background:#ffffff70;transform:scale(1)}}
+.section{padding:86px clamp(22px,8vw,125px)}
+.section-head{text-align:center}
+.section-kicker{font-size:10px;color:var(--red);font-weight:900;letter-spacing:2.8px}
+h2{font-size:clamp(28px,4vw,43px);letter-spacing:-1.2px;margin:12px 0 13px}
+.section-intro{max-width:650px;margin:0 auto;color:var(--muted);font-size:14px;line-height:1.8}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
+.step{border:1px solid #ffffff1c;border-radius:9px;background:linear-gradient(145deg,#151515,#0b0b0b);padding:27px;min-height:190px}
+.step-no{color:var(--red);font-size:12px;font-weight:900;letter-spacing:1.4px;margin-bottom:20px}
+.step h3{font-size:17px;margin:0 0 10px}
+.step p{font-size:13px;line-height:1.7;color:#aaa;margin:0}
+.cta-section{padding:78px 22px;text-align:center;background:radial-gradient(ellipse at center,#27070b 0%,#0b0809 48%,#050505 78%);border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12}
+.cta-section p{color:#bdbdbd;font-size:14px;line-height:1.7;margin:0 auto 26px;max-width:560px}
+footer{padding:26px 20px;text-align:center;color:#777;font-size:11px}
+@media(max-width:760px){.hero{min-height:690px;height:92svh}.header{height:72px;padding:0 20px}.nav{display:none}.hero-inner{min-height:calc(100% - 72px);padding:55px 25px 90px}.steps{grid-template-columns:1fr}.step{min-height:0}.brand{font-size:19px}.brand-symbol{width:30px;height:30px}.brand-symbol:before{width:22px;left:4px;top:11.5px}.brand-symbol:after{height:22px;top:4px;left:11.5px}h1{letter-spacing:-1.7px}.download-btn{width:100%;max-width:360px;padding:17px 14px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.slide,.slide-indicators span{animation:none}.slide:first-child{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="hero" id="accueil">
+  <div class="slideshow" aria-hidden="true"><div class="slide"></div><div class="slide"></div><div class="slide"></div></div>
+  <div class="shade" aria-hidden="true"></div>
+  <nav class="header">
+    <a class="brand" href="#accueil" aria-label="CANAL-FLIX accueil">
+      <span class="brand-symbol" aria-hidden="true"></span>
+      <span class="brand-name">CANAL-FLIX</span>
+    </a>
+    <div class="nav"><a href="#accueil">Accueil</a><a href="#etapes">Installation</a><a href="#telecharger">Télécharger</a></div>
+    <span class="official">SITE OFFICIEL</span>
+  </nav>
+  <main class="hero-inner">
+    <div class="hero-copy">
+      <div class="kicker">Bienvenue dans l’univers CANAL-FLIX</div>
+      <h1>Le divertissement<br>à portée de <span>main.</span></h1>
+      <p class="lead">Retrouvez CANAL-FLIX sur Android. Téléchargez l’application officielle et suivez les étapes pour commencer.</p>
+      <a class="download-btn" href="https://drive.google.com/uc?export=download&id=1y6HzSnvn0HEU_h1XA_FykAeFG0sunmyC" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>
+        TÉLÉCHARGER L’APPLICATION
+      </a>
+      <span class="download-note">Application Android · Fichier APK</span>
+    </div>
+  </main>
+  <div class="slide-indicators" aria-hidden="true"><span></span><span></span><span></span></div>
+</header>
+<section class="section" id="etapes">
+  <div class="section-head">
+    <div class="section-kicker">COMMENT ÇA MARCHE ?</div>
+    <h2>Simple. Rapide. Accessible.</h2>
+    <p class="section-intro">Quelques étapes suffisent pour installer CANAL-FLIX sur votre appareil Android.</p>
+  </div>
+  <div class="steps">
+    <article class="step"><div class="step-no">01 / TÉLÉCHARGER</div><h3>Récupérez l’application</h3><p>Appuyez sur le bouton rouge pour télécharger le fichier APK depuis Google Drive.</p></article>
+    <article class="step"><div class="step-no">02 / INSTALLER</div><h3>Ouvrez le fichier APK</h3><p>Une fois le téléchargement terminé, ouvrez le fichier et suivez les instructions Android.</p></article>
+    <article class="step"><div class="step-no">03 / DÉMARRER</div><h3>Lancez CANAL-FLIX</h3><p>Ouvrez l’application et suivez les indications affichées à l’écran.</p></article>
+  </div>
+</section>
+<section class="cta-section" id="telecharger">
+  <div class="section-kicker">CANAL-FLIX SUR ANDROID</div>
+  <h2>Prêt à commencer ?</h2>
+  <p>Téléchargez l’application officielle CANAL-FLIX directement depuis Google Drive.</p>
+  <a class="download-btn" href="https://drive.google.com/uc?export=download&id=1y6HzSnvn0HEU_h1XA_FykAeFG0sunmyC" target="_blank" rel="noopener">TÉLÉCHARGER L’APPLICATION →</a>
+</section>
+<footer>© 2026 CANAL-FLIX. Tous droits réservés.</footer>
+</body>
+</html>
